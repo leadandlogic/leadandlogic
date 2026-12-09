@@ -1,0 +1,9 @@
+project_id = "zfirndxapdhobvpmpvtk"
+
+[functions]
+  [functions.auth-email-hook]
+    verify_jwt = false
+  [functions.process-email-queue]
+    verify_jwt = true
+  [functions.send-weekly-newsletter]
+    verify_jwt = true

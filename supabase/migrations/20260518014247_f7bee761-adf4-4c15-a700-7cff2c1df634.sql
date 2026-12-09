@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.get_public_display_names(uuid[]) FROM PUBLIC, anon;

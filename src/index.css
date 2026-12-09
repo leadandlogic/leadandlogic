@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 97%;
+    --foreground: 20 10% 15%;
+
+    --card: 40 25% 95%;
+    --card-foreground: 20 10% 15%;
+
+    --popover: 40 33% 97%;
+    --popover-foreground: 20 10% 15%;
+
+    --primary: 16 55% 48%;
+    --primary-foreground: 40 33% 97%;
+
+    --secondary: 40 20% 90%;
+    --secondary-foreground: 20 10% 25%;
+
+    --muted: 40 15% 92%;
+    --muted-foreground: 20 5% 50%;
+
+    --accent: 16 55% 48%;
+    --accent-foreground: 40 33% 97%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 15% 88%;
+    --input: 30 15% 88%;
+    --ring: 16 55% 48%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 20 10% 8%;
+    --foreground: 40 20% 92%;
+    --card: 20 10% 12%;
+    --card-foreground: 40 20% 92%;
+    --popover: 20 10% 8%;
+    --popover-foreground: 40 20% 92%;
+    --primary: 16 55% 55%;
+    --primary-foreground: 20 10% 8%;
+    --secondary: 20 10% 18%;
+    --secondary-foreground: 40 20% 88%;
+    --muted: 20 8% 18%;
+    --muted-foreground: 30 10% 55%;
+    --accent: 16 55% 55%;
+    --accent-foreground: 20 10% 8%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 20 8% 22%;
+    --input: 20 8% 22%;
+    --ring: 16 55% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .blog-prose {
+    @apply leading-relaxed text-foreground/85;
+    font-family: var(--font-body);
+  }
+
+  .blog-prose table {
+    @apply w-full my-8 border-collapse text-base;
+  }
+
+  .blog-prose th,
+  .blog-prose td {
+    @apply border border-border px-3 py-2 text-left align-top;
+  }
+
+  .blog-prose th {
+    @apply bg-accent/40 font-semibold text-foreground;
+  }
+
+  .blog-prose .book-buttons {
+    @apply flex flex-wrap gap-3 my-6;
+  }
+
+  .blog-prose .book-buttons a {
+    @apply inline-flex items-center rounded-md border-2 border-primary px-5 py-3 text-sm font-semibold no-underline;
+  }
+
+  .blog-prose .book-buttons a.primary {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  .blog-prose p {
+    @apply mb-6 text-lg;
+  }
+
+  .blog-prose h2 {
+    @apply text-3xl font-semibold mt-12 mb-4;
+    font-family: var(--font-display);
+  }
+
+  .blog-prose blockquote {
+    @apply border-l-4 border-primary/40 pl-6 italic my-8 text-muted-foreground text-xl;
+    font-family: var(--font-display);
+  }
+}

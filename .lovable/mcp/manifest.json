@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "sdk_version": "0.25.0",
+  "path": "/functions/v1/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://zfirndxapdhobvpmpvtk.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "lead-logic",
+      "version": "0.1.0",
+      "title": "LEAD & LOGIC"
+    },
+    "tools": [
+      {
+        "name": "list_news_articles",
+        "title": "List news & views articles",
+        "description": "List published Lead & Logic 'News & Views' articles, newest first, with Harish's commentary. Optionally filter by category or a keyword.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keyword to match in the title or description."
+            },
+            "category": {
+              "type": "string",
+              "description": "Category filter, e.g. 'Agentic AI'."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Max articles to return (default 10, max 50)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_comments",
+        "title": "List my comments",
+        "description": "List the signed-in reader's own comments on Lead & Logic blog posts, newest first.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_slug": {
+              "type": "string",
+              "description": "Restrict to one blog post slug."
+            },
+            "limit": {
+              "type": "number",
+              "description": "Max comments to return (default 20, max 100)."
+            }
+          },
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "post_comment",
+        "title": "Post a comment",
+        "description": "Post a comment as the signed-in reader on a Lead & Logic blog post, identified by its slug.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "blog_slug": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Blog post slug, e.g. 'cio-role-generative-ai-landscape'."
+            },
+            "content": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The comment text."
+            }
+          },
+          "required": [
+            "blog_slug",
+            "content"
+          ],
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-07/schema#"
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_my_profile",
+        "title": "Get my reader profile",
+        "description": "Get the signed-in reader's Lead & Logic profile, including display name and newsletter preference.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

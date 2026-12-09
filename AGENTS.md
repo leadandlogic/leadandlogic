@@ -1,0 +1,3 @@
+- Keep dated leadership-quote overrides and weekly selection in a pure helper with UTC date boundaries so inclusive windows can be tested without rendering the homepage.
+- Keep active, regional and archived editorial news arrays in the News & Views module; render only active arrays so displaced content remains preserved without cluttering the page.
+- Generate static route share heads at production build time from literal blog fields, with shared client metadata helpers, so non-JavaScript crawlers see per-page tags without executing asset imports.
